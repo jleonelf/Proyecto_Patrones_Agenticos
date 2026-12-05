@@ -106,7 +106,7 @@ class Herramienta:
         resultado = self.funcion(**entrada)
         if isinstance(resultado, str):
             return resultado
-        return json.dumps(resultado, ensure_ascii=False, default=str)
+        return json.dumps(resultado, ensure_ascii=False, separators=(",", ":"), default=str)
 
 
 class RegistroHerramientas:
@@ -403,33 +403,33 @@ HERRAMIENTA_CLASIFICAR = Herramienta(
 
 HERRAMIENTA_BUSCAR_PRODUCTOS = Herramienta(
     nombre="buscar_productos",
-    descripcion="Busca prendas disponibles en el catálogo real de la tienda filtrando por producto, categoría, talla o color.",
+    descripcion="Busca prendas disponibles por producto, categoría, talla o color.",
     funcion=fn_buscar_productos,
     parametros={
-        "producto": {"type": "string", "description": "Nombre o tipo de prenda (ej. jeans, polera, camisa)."},
-        "categoria": {"type": "string", "description": "Categoría de prenda (jeans, poleras, chaquetas, vestidos, camisas, faldas)."},
-        "talla": {"type": "string", "description": "Talla solicitada (ej. S, M, L, 30, 32, 34)."},
-        "color": {"type": "string", "description": "Color de la prenda (ej. negro, blanco, azul, rojo, beige)."},
-        "solo_con_stock": {"type": "boolean", "description": "Si es true, devuelve solo productos con stock > 0."},
+        "producto": {"type": "string", "description": "Prenda (jeans, polera, camisa)."},
+        "categoria": {"type": "string", "description": "Categoría (jeans, poleras, chaquetas, vestidos, camisas, faldas)."},
+        "talla": {"type": "string", "description": "Talla (S, M, L, 30, 32, 34)."},
+        "color": {"type": "string", "description": "Color (negro, blanco, azul, rojo, beige)."},
+        "solo_con_stock": {"type": "boolean", "description": "Solo con stock > 0."},
         "ordenar_por": {
             "type": "string",
             "enum": ["relevancia", "mas_vendidos", "precio_asc"],
-            "description": "Criterio de ordenamiento.",
+            "description": "Orden.",
         },
-        "limite": {"type": "integer", "description": "Cantidad máxima de resultados entre 1 y 8."},
+        "limite": {"type": "integer", "description": "Máximo 1..8."},
     },
     requeridos=[],
 )
 
 HERRAMIENTA_CONSULTAR_POLITICA = Herramienta(
     nombre="consultar_politica",
-    descripcion="Consulta las políticas reales y datos de contacto de la tienda (envíos, devoluciones, horarios y métodos de pago).",
+    descripcion="Consulta políticas reales de envíos, devoluciones, horarios y pagos.",
     funcion=fn_consultar_politica,
     parametros={
         "tema": {
             "type": "string",
             "enum": ["envios", "devoluciones", "horarios_ubicacion", "metodos_pago", "todas"],
-            "description": "Tema de política a consultar.",
+            "description": "Tema a consultar.",
         },
     },
     requeridos=["tema"],
@@ -437,17 +437,17 @@ HERRAMIENTA_CONSULTAR_POLITICA = Herramienta(
 
 HERRAMIENTA_REPORTE_ADMIN = Herramienta(
     nombre="obtener_reporte_admin",
-    descripcion="Obtiene reportes gerenciales reales de ventas, productos más vendidos, stock bajo, ventas por categoría o por fecha.",
+    descripcion="Reportes reales de ventas, más vendidos, stock bajo, categorías o fechas.",
     funcion=fn_obtener_reporte_admin,
     parametros={
         "tipo_reporte": {
             "type": "string",
             "enum": ["ventas", "mas_vendidos", "stock_bajo", "categorias", "ventas_por_fecha"],
-            "description": "Tipo de reporte administrativo a generar.",
+            "description": "Tipo de reporte.",
         },
         "umbral_stock": {
             "type": "integer",
-            "description": "Umbral máximo de stock para alertas de stock bajo (entre 1 y 50, por defecto 5).",
+            "description": "Umbral de stock bajo (1..50).",
         },
     },
     requeridos=["tipo_reporte"],
@@ -455,7 +455,7 @@ HERRAMIENTA_REPORTE_ADMIN = Herramienta(
 
 HERRAMIENTA_VALOR_INVENTARIO = Herramienta(
     nombre="consultar_valor_inventario",
-    descripcion="Obtiene la valorización económica total del inventario en bolivianos y la distribución de stock por categoría.",
+    descripcion="Valor total del inventario en Bs y stock por categoría.",
     funcion=fn_consultar_valor_inventario,
     parametros={},
     requeridos=[],
@@ -463,12 +463,12 @@ HERRAMIENTA_VALOR_INVENTARIO = Herramienta(
 
 HERRAMIENTA_SIN_ROTACION = Herramienta(
     nombre="consultar_productos_sin_rotacion",
-    descripcion="Identifica productos con stock disponible que no han registrado ventas (capital inmovilizado).",
+    descripcion="Productos con stock y cero ventas.",
     funcion=fn_consultar_productos_sin_rotacion,
     parametros={
         "limite": {
             "type": "integer",
-            "description": "Número máximo de productos a listar (entre 1 y 20, por defecto 10).",
+            "description": "Máximo de filas (1..20).",
         },
     },
     requeridos=[],
@@ -476,17 +476,17 @@ HERRAMIENTA_SIN_ROTACION = Herramienta(
 
 HERRAMIENTA_PEDIR_INFO = Herramienta(
     nombre="pedir_informacion",
-    descripcion="Solicita al usuario los datos mínimos faltantes cuando la consulta es ambigua o incompleta.",
+    descripcion="Pide datos faltantes si la consulta es incompleta o ambigua.",
     funcion=fn_pedir_informacion,
     parametros={
         "campos_faltantes": {
             "type": "array",
             "items": {"type": "string"},
-            "description": "Lista de campos necesarios para responder (ej. ['producto', 'talla']).",
+            "description": "Campos faltantes (ej. ['producto']).",
         },
         "pregunta": {
             "type": "string",
-            "description": "Pregunta clara y breve dirigida al usuario para obtener los datos faltantes.",
+            "description": "Pregunta breve al usuario.",
         },
     },
     requeridos=["campos_faltantes", "pregunta"],

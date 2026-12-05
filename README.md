@@ -52,13 +52,16 @@ Copia `backend/.env.example` a `backend/.env` y agrega tu clave real de Google A
 
 ```env
 GEMINI_API_KEY=tu_api_key_real_de_google_ai_studio
-GEMINI_MODELO=gemini-4-hydrogen
+GEMINI_MODELO=gemini-3.5-flash-lite
+GEMINI_THINKING_LEVEL=minimal
 AGENTE_ADMIN_TOKEN=admin-aura-2026
 AGENTE_MAX_VUELTAS=4
 AGENTE_MAX_HERRAMIENTAS=6
-AGENTE_MAX_TOKENS=1024
+AGENTE_MAX_TOKENS=384
 SIMULAR_FALLO_PREDICCION=0
 ```
+
+> **Optimización de costo y tokens:** el agente usa por defecto `gemini-3.5-flash-lite` con `GEMINI_THINKING_LEVEL=minimal`, `AGENTE_MAX_TOKENS=384`, prompts compactos, serialización JSON sin espacios y filtrado de entidades nulas. También puedes cambiar `GEMINI_MODELO` a `gemini-3.1-flash-lite` (alternativa Flash-Lite aún más ligera) o `gemini-3.8-flash` / `gemini-4-hydrogen` si requieres mayor razonamiento.
 
 ### 2. Backend (Python 3.11+)
 ```powershell

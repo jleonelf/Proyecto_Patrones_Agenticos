@@ -29,6 +29,7 @@ class ConfigAgente:
 
     api_key: str
     modelo: str
+    thinking_level: str
     admin_token: str
     max_vueltas: int
     max_herramientas: int
@@ -48,13 +49,17 @@ def cargar_config_agente() -> ConfigAgente:
     ruta_trazas_env = os.getenv("AGENTE_RUTA_TRAZAS", "").strip()
     ruta_trazas = Path(ruta_trazas_env) if ruta_trazas_env else RAIZ_BACKEND / "logs" / "agente_trazas.jsonl"
 
+    thinking_env = os.getenv("GEMINI_THINKING_LEVEL")
+    thinking_level = "minimal" if thinking_env is None else thinking_env.strip().lower()
+
     return ConfigAgente(
         api_key=os.getenv("GEMINI_API_KEY", "").strip(),
-        modelo=os.getenv("GEMINI_MODELO", "gemini-4-hydrogen").strip() or "gemini-4-hydrogen",
+        modelo=os.getenv("GEMINI_MODELO", "gemini-3.5-flash-lite").strip() or "gemini-3.5-flash-lite",
+        thinking_level=thinking_level,
         admin_token=os.getenv("AGENTE_ADMIN_TOKEN", "admin-aura-2026").strip() or "admin-aura-2026",
         max_vueltas=_leer_entero("AGENTE_MAX_VUELTAS", 4),
         max_herramientas=_leer_entero("AGENTE_MAX_HERRAMIENTAS", 6),
-        max_tokens=_leer_entero("AGENTE_MAX_TOKENS", 1024),
+        max_tokens=_leer_entero("AGENTE_MAX_TOKENS", 384),
         simular_fallo_prediccion=os.getenv("SIMULAR_FALLO_PREDICCION", "0").strip() == "1",
         ruta_trazas=ruta_trazas,
     )

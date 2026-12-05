@@ -1,6 +1,6 @@
 {
-  "id_ejecucion": "ag-20261205-184431-be2a",
-  "timestamp": "2026-12-05T18:44:31-04:00",
+  "id_ejecucion": "ag-20261205-191241-cc19",
+  "timestamp": "2026-12-05T19:12:41-04:00",
   "sesion_id": "evidencia-c4",
   "rol": "cliente",
   "entrada": "¿Cuál es la capital de Francia?",
@@ -55,7 +55,7 @@
   "esperando_dato": false,
   "campos_faltantes": [],
   "uso_llm": {
-    "modelo": "gemini-4-hydrogen",
+    "modelo": "gemini-3.5-flash-lite",
     "llamadas": 0,
     "tokens_entrada": 0,
     "tokens_salida": 0

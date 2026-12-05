@@ -77,11 +77,15 @@ class ClienteGemini:
                 "GEMINI_API_KEY no está configurada en backend/.env ni en las variables de entorno."
             )
 
+        generation_config: dict[str, Any] = {"max_output_tokens": self.config.max_tokens}
+        if self.config.thinking_level:
+            generation_config["thinking_level"] = self.config.thinking_level
+
         kwargs: dict[str, Any] = {
             "model": self.config.modelo,
             "input": entrada,
             "system_instruction": sistema,
-            "generation_config": {"max_output_tokens": self.config.max_tokens},
+            "generation_config": generation_config,
         }
         if herramientas:
             kwargs["tools"] = herramientas

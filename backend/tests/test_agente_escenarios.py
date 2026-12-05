@@ -18,7 +18,7 @@ if str(RAIZ_PROYECTO) not in sys.path:
     sys.path.insert(0, str(RAIZ_PROYECTO))
 
 from agente.cliente_llm import ClienteGuion, LlamadaFuncion, RespuestaLLM  # noqa: E402
-from agente.config_agente import ConfigAgente  # noqa: E402
+from agente.config_agente import ConfigAgente, cargar_config_agente  # noqa: E402
 from agente.herramientas import registro_admin, registro_cliente  # noqa: E402
 from agente.orquestador import AgenteTienda  # noqa: E402
 from agente.registro import RegistroTrazas  # noqa: E402
@@ -43,11 +43,12 @@ def _base_demo_y_aislamiento_trazas(tmp_path, monkeypatch):
 def _config_test(ruta_log: Path, max_vueltas: int = 4, max_herramientas: int = 6) -> ConfigAgente:
     return ConfigAgente(
         api_key="",
-        modelo="gemini-4-hydrogen",
+        modelo="gemini-3.5-flash-lite",
+        thinking_level="minimal",
         admin_token="admin-aura-2026",
         max_vueltas=max_vueltas,
         max_herramientas=max_herramientas,
-        max_tokens=1024,
+        max_tokens=384,
         simular_fallo_prediccion=False,
         ruta_trazas=ruta_log,
     )
@@ -442,3 +443,27 @@ def test_endpoints_estado_trazas_y_admin_verificar(tmp_path):
 
     r_404 = client.get("/agente/trazas/ag-inexistente-0000")
     assert r_404.status_code == 404
+
+
+def test_configuracion_economica_flash_lite_y_json_compacto(monkeypatch):
+    """Verifica defaults económicos (gemini-3.5-flash-lite, thinking minimal) y JSON compacto."""
+    monkeypatch.delenv("GEMINI_MODELO", raising=False)
+    monkeypatch.delenv("GEMINI_THINKING_LEVEL", raising=False)
+    monkeypatch.delenv("AGENTE_MAX_TOKENS", raising=False)
+
+    cfg = cargar_config_agente()
+    assert cfg.modelo == "gemini-3.5-flash-lite"
+    assert cfg.thinking_level == "minimal"
+    assert cfg.max_tokens == 384
+
+    contenido, es_error, _ = registro_cliente().ejecutar(
+        "buscar_productos", {"producto": "jeans", "talla": "32"}
+    )
+    assert es_error is False
+    assert '": ' not in contenido
+    assert '", "' not in contenido
+
+    client = TestClient(app)
+    r_estado = client.get("/agente/estado")
+    assert r_estado.status_code == 200
+    assert r_estado.json()["modelo_llm"] == "gemini-3.5-flash-lite"

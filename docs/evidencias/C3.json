@@ -1,10 +1,10 @@
 {
-  "id_ejecucion": "ag-20261205-184431-8985",
-  "id_ejecucion_turno_2": "ag-20261205-184431-26f5",
+  "id_ejecucion": "ag-20261205-191241-6086",
+  "id_ejecucion_turno_2": "ag-20261205-191241-5292",
   "modo_ejecucion": "simulado_cliente_guion",
   "turno_1": {
-    "id_ejecucion": "ag-20261205-184431-8985",
-    "timestamp": "2026-12-05T18:44:31-04:00",
+    "id_ejecucion": "ag-20261205-191241-6086",
+    "timestamp": "2026-12-05T19:12:41-04:00",
     "sesion_id": "evidencia-c3",
     "rol": "cliente",
     "entrada": "¿Tienen disponible en talla M?",
@@ -74,7 +74,7 @@
       "producto"
     ],
     "uso_llm": {
-      "modelo": "simulado:gemini-4-hydrogen",
+      "modelo": "simulado:gemini-3.5-flash-lite",
       "llamadas": 1,
       "tokens_entrada": 280,
       "tokens_salida": 36
@@ -85,8 +85,8 @@
     }
   },
   "turno_2": {
-    "id_ejecucion": "ag-20261205-184431-26f5",
-    "timestamp": "2026-12-05T18:44:31-04:00",
+    "id_ejecucion": "ag-20261205-191241-5292",
+    "timestamp": "2026-12-05T19:12:41-04:00",
     "sesion_id": "evidencia-c3",
     "rol": "cliente",
     "entrada": "polera blanca",
@@ -153,7 +153,7 @@
     "esperando_dato": false,
     "campos_faltantes": [],
     "uso_llm": {
-      "modelo": "simulado:gemini-4-hydrogen",
+      "modelo": "simulado:gemini-3.5-flash-lite",
       "llamadas": 2,
       "tokens_entrada": 770,
       "tokens_salida": 68

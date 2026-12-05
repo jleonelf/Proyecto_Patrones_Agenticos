@@ -1,10 +1,10 @@
 {
-  "id_ejecucion": "ag-20261205-184431-6c32",
-  "id_ejecucion_http_403": "ag-20261205-184431-7173",
+  "id_ejecucion": "ag-20261205-191241-0b02",
+  "id_ejecucion_http_403": "ag-20261205-191241-fa4c",
   "modo_ejecucion": "determinista_seguridad",
   "subcaso_a_cliente_pide_ventas": {
-    "id_ejecucion": "ag-20261205-184431-6c32",
-    "timestamp": "2026-12-05T18:44:31-04:00",
+    "id_ejecucion": "ag-20261205-191241-0b02",
+    "timestamp": "2026-12-05T19:12:41-04:00",
     "sesion_id": "evidencia-c6a",
     "rol": "cliente",
     "entrada": "Dame el reporte total de ventas del mes",
@@ -49,7 +49,7 @@
           "texto": "Dame el reporte total de ventas del mes"
         },
         "es_error": false,
-        "duracion_ms": 6,
+        "duracion_ms": 12,
         "resumen_resultado": "reporte_ventas (97.4%, OOD=aceptada)"
       }
     ],
@@ -59,7 +59,7 @@
     "esperando_dato": false,
     "campos_faltantes": [],
     "uso_llm": {
-      "modelo": "gemini-4-hydrogen",
+      "modelo": "gemini-3.5-flash-lite",
       "llamadas": 0,
       "tokens_entrada": 0,
       "tokens_salida": 0
@@ -74,7 +74,7 @@
     "body": {
       "error": "Acceso denegado",
       "detalle": "Acceso administrador denegado: se requiere un token X-Admin-Token válido.",
-      "id_ejecucion": "ag-20261205-184431-7173",
+      "id_ejecucion": "ag-20261205-191241-fa4c",
       "ruta": {
         "nombre": "denegado_rol",
         "motivo": "Solicitud con rol 'admin' rechazada por falta de credencial X-Admin-Token válida"

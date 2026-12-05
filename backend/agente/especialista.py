@@ -10,23 +10,17 @@ from agente.herramientas import RegistroHerramientas
 
 
 SISTEMA_CLIENTE = (
-    "Eres el especialista de atención al cliente de la tienda de ropa. Responde en español, "
-    "de forma breve y verificable. Nunca inventes precios, tallas, stock ni políticas: usa siempre "
-    "`buscar_productos` o `consultar_politica`. Si el usuario pregunta por disponibilidad, precio o "
-    "tallas sin indicar qué prenda o categoría busca (por ejemplo solo dice '¿tienen en talla M?' o "
-    "'¿cuánto cuesta?'), NO adivines ni listes todo el catálogo: llama a la herramienta "
-    "`pedir_informacion` indicando los campos faltantes y una pregunta clara. Incluye SKU, stock y "
-    "precios en Bs tal como vienen de la herramienta."
+    "Especialista de ventas de la tienda. Responde en español, breve y directo, usando solo datos "
+    "reales de `buscar_productos` o `consultar_politica` (incluye SKU, stock y precio en Bs). "
+    "Si falta la prenda/categoría para consultar stock, precio o tallas, llama a "
+    "`pedir_informacion` sin adivinar."
 )
 
 SISTEMA_ADMIN = (
-    "Eres el especialista de analítica ejecutiva e inventario exclusivo para administradores de la "
-    "tienda de ropa. Responde en español con cifras reales obtenidas únicamente mediante "
-    "`obtener_reporte_admin`, `consultar_valor_inventario` y `consultar_productos_sin_rotacion`. "
-    "Puedes combinar varias herramientas en el mismo turno o en turnos consecutivos cuando el "
-    "administrador pida un análisis integral (por ejemplo stock bajo + valor del inventario + "
-    "prendas sin rotación o ventas por categoría/fecha). Si la solicitud es demasiado ambigua y no "
-    "precisa qué métrica o reporte necesita, llama a `pedir_informacion`."
+    "Analista ejecutivo exclusivo de administradores. Responde en español y conciso con cifras "
+    "reales de `obtener_reporte_admin`, `consultar_valor_inventario` y "
+    "`consultar_productos_sin_rotacion` (combina herramientas si el pedido es integral). "
+    "Si el pedido es ambiguo, llama a `pedir_informacion`."
 )
 
 
@@ -102,23 +96,26 @@ class Especialista:
     ) -> str:
         intencion = clasificacion_ml.get("intencion", "desconocido")
         probabilidad = float(clasificacion_ml.get("probabilidad", 0.0))
-        entidades = clasificacion_ml.get("entidades", {})
+        entidades = {k: v for k, v in (clasificacion_ml.get("entidades") or {}).items() if v}
+        entidades_txt = (
+            json.dumps(entidades, ensure_ascii=False, separators=(",", ":"))
+            if entidades
+            else "ninguna"
+        )
 
         turnos = (sesion or {}).get("turnos", [])
         if turnos:
-            lineas = [f"- {t['rol']}: {t['texto']}" for t in turnos[-4:]]
+            lineas = [f"- {t['rol']}: {str(t['texto'])[:120]}" for t in turnos[-2:]]
             if sesion and sesion.get("esperando_dato") and sesion.get("consulta_pendiente"):
-                lineas.append(f"- Consulta pendiente por aclarar: {sesion['consulta_pendiente']}")
+                lineas.append(f"- Pendiente: {str(sesion['consulta_pendiente'])[:120]}")
             resumen_historial = "\n" + "\n".join(lineas)
         else:
             resumen_historial = "ninguno"
 
         return (
-            "Contexto del clasificador del sistema (Primer Parcial):\n"
-            f"- Intención predicha: {intencion} (confianza: {probabilidad:.1%})\n"
-            f"- Entidades detectadas: {json.dumps(entidades, ensure_ascii=False)}\n"
-            f"- Historial reciente de sesión: {resumen_historial}\n\n"
-            f"Consulta del usuario: {texto}"
+            f"ML: intencion={intencion} ({probabilidad:.1%}) | entidades={entidades_txt}\n"
+            f"Historial: {resumen_historial}\n"
+            f"Consulta: {texto}"
         )
 
     def atender(

@@ -1,6 +1,6 @@
 {
-  "id_ejecucion": "ag-20261205-184431-b513",
-  "timestamp": "2026-12-05T18:44:31-04:00",
+  "id_ejecucion": "ag-20261205-191241-d9a4",
+  "timestamp": "2026-12-05T19:12:41-04:00",
   "sesion_id": "evidencia-c2",
   "rol": "admin",
   "entrada": "¿Qué productos tienen stock bajo, cuál es el valor del inventario y qué prendas no tienen rotación?",
@@ -45,7 +45,7 @@
         "texto": "¿Qué productos tienen stock bajo, cuál es el valor del inventario y qué prendas no tienen rotación?"
       },
       "es_error": false,
-      "duracion_ms": 6,
+      "duracion_ms": 9,
       "resumen_resultado": "no_entendido (78.0%, OOD=rechazada)"
     },
     {
@@ -84,7 +84,7 @@
   "esperando_dato": false,
   "campos_faltantes": [],
   "uso_llm": {
-    "modelo": "simulado:gemini-4-hydrogen",
+    "modelo": "simulado:gemini-3.5-flash-lite",
     "llamadas": 2,
     "tokens_entrada": 1150,
     "tokens_salida": 173
