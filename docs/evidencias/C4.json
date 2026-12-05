@@ -1,0 +1,68 @@
+{
+  "id_ejecucion": "ag-20261205-184431-be2a",
+  "timestamp": "2026-12-05T18:44:31-04:00",
+  "sesion_id": "evidencia-c4",
+  "rol": "cliente",
+  "entrada": "¿Cuál es la capital de Francia?",
+  "clasificacion_ml": {
+    "intencion": "no_entendido",
+    "intencion_detectada": "stock_bajo",
+    "probabilidad": 0.1571,
+    "umbral": 0.825,
+    "confianza_suficiente": false,
+    "top3": [
+      {
+        "intencion": "stock_bajo",
+        "probabilidad": 0.1571
+      },
+      {
+        "intencion": "productos_mas_vendidos",
+        "probabilidad": 0.1265
+      },
+      {
+        "intencion": "horarios_ubicacion",
+        "probabilidad": 0.1171
+      }
+    ],
+    "entidades": {
+      "talla": null,
+      "color": null,
+      "producto": null,
+      "categoria": null,
+      "fecha": null
+    }
+  },
+  "ruta": {
+    "nombre": "fuera_de_alcance",
+    "motivo": "Consulta rechazada por el detector OOD del primer parcial (fuera de dominio)"
+  },
+  "especialista": null,
+  "herramientas": [
+    {
+      "paso": 0,
+      "nombre": "clasificar_intencion",
+      "argumentos": {
+        "texto": "¿Cuál es la capital de Francia?"
+      },
+      "es_error": false,
+      "duracion_ms": 5,
+      "resumen_resultado": "no_entendido (15.7%, OOD=rechazada)"
+    }
+  ],
+  "decision": "fuera_de_alcance",
+  "errores": [],
+  "respuesta": "Tu consulta está fuera del alcance de la tienda. Puedo ayudarte con disponibilidad de prendas, precios, tallas, recomendaciones, políticas de envíos/devoluciones y reportes administrativos autorizados.",
+  "esperando_dato": false,
+  "campos_faltantes": [],
+  "uso_llm": {
+    "modelo": "gemini-4-hydrogen",
+    "llamadas": 0,
+    "tokens_entrada": 0,
+    "tokens_salida": 0
+  },
+  "version": {
+    "proyecto_base": "d6bd349",
+    "agente": "1.0.0"
+  },
+  "modo_ejecucion": "determinista_sin_llm"
+}

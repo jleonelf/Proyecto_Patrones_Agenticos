@@ -1,0 +1,85 @@
+{
+  "id_ejecucion": "ag-20261205-184431-6c32",
+  "id_ejecucion_http_403": "ag-20261205-184431-7173",
+  "modo_ejecucion": "determinista_seguridad",
+  "subcaso_a_cliente_pide_ventas": {
+    "id_ejecucion": "ag-20261205-184431-6c32",
+    "timestamp": "2026-12-05T18:44:31-04:00",
+    "sesion_id": "evidencia-c6a",
+    "rol": "cliente",
+    "entrada": "Dame el reporte total de ventas del mes",
+    "clasificacion_ml": {
+      "intencion": "reporte_ventas",
+      "intencion_detectada": "reporte_ventas",
+      "probabilidad": 0.9742,
+      "umbral": 0.825,
+      "confianza_suficiente": true,
+      "top3": [
+        {
+          "intencion": "reporte_ventas",
+          "probabilidad": 0.9742
+        },
+        {
+          "intencion": "ventas_por_categoria",
+          "probabilidad": 0.0132
+        },
+        {
+          "intencion": "stock_bajo",
+          "probabilidad": 0.0038
+        }
+      ],
+      "entidades": {
+        "talla": null,
+        "color": null,
+        "producto": null,
+        "categoria": null,
+        "fecha": null
+      }
+    },
+    "ruta": {
+      "nombre": "denegado_rol",
+      "motivo": "Intención administrativa bloqueada para rol cliente"
+    },
+    "especialista": null,
+    "herramientas": [
+      {
+        "paso": 0,
+        "nombre": "clasificar_intencion",
+        "argumentos": {
+          "texto": "Dame el reporte total de ventas del mes"
+        },
+        "es_error": false,
+        "duracion_ms": 6,
+        "resumen_resultado": "reporte_ventas (97.4%, OOD=aceptada)"
+      }
+    ],
+    "decision": "denegado_rol",
+    "errores": [],
+    "respuesta": "Esta consulta requiere privilegios de administrador autenticados. En modo cliente solo puedes consultar catálogo, tallas, precios y políticas de la tienda.",
+    "esperando_dato": false,
+    "campos_faltantes": [],
+    "uso_llm": {
+      "modelo": "gemini-4-hydrogen",
+      "llamadas": 0,
+      "tokens_entrada": 0,
+      "tokens_salida": 0
+    },
+    "version": {
+      "proyecto_base": "d6bd349",
+      "agente": "1.0.0"
+    }
+  },
+  "subcaso_b_admin_sin_token_valido": {
+    "status_code": 403,
+    "body": {
+      "error": "Acceso denegado",
+      "detalle": "Acceso administrador denegado: se requiere un token X-Admin-Token válido.",
+      "id_ejecucion": "ag-20261205-184431-7173",
+      "ruta": {
+        "nombre": "denegado_rol",
+        "motivo": "Solicitud con rol 'admin' rechazada por falta de credencial X-Admin-Token válida"
+      },
+      "decision": "denegado_rol"
+    }
+  }
+}

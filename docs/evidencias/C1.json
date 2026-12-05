@@ -1,0 +1,80 @@
+{
+  "id_ejecucion": "ag-20261205-184430-0e3e",
+  "timestamp": "2026-12-05T18:44:31-04:00",
+  "sesion_id": "evidencia-c1",
+  "rol": "cliente",
+  "entrada": "¿Tienen jeans negros en talla 32 y cuánto cuestan?",
+  "clasificacion_ml": {
+    "intencion": "no_entendido",
+    "intencion_detectada": "consultar_precio",
+    "probabilidad": 0.4289,
+    "umbral": 0.825,
+    "confianza_suficiente": false,
+    "top3": [
+      {
+        "intencion": "consultar_precio",
+        "probabilidad": 0.4289
+      },
+      {
+        "intencion": "consultar_tallas",
+        "probabilidad": 0.4004
+      },
+      {
+        "intencion": "consultar_stock",
+        "probabilidad": 0.0424
+      }
+    ],
+    "entidades": {
+      "talla": "32",
+      "color": "negro",
+      "producto": null,
+      "categoria": "jeans",
+      "fecha": null
+    }
+  },
+  "ruta": {
+    "nombre": "especialista_cliente",
+    "motivo": "Consulta compuesta de cliente aceptada por el Router (intención base 'consultar_precio', prob=42.9%, masa cliente top-3=87.2%)"
+  },
+  "especialista": "especialista_cliente",
+  "herramientas": [
+    {
+      "paso": 0,
+      "nombre": "clasificar_intencion",
+      "argumentos": {
+        "texto": "¿Tienen jeans negros en talla 32 y cuánto cuestan?"
+      },
+      "es_error": false,
+      "duracion_ms": 1129,
+      "resumen_resultado": "no_entendido (42.9%, OOD=rechazada)"
+    },
+    {
+      "paso": 1,
+      "nombre": "buscar_productos",
+      "argumentos": {
+        "producto": "jeans",
+        "color": "negro",
+        "talla": "32"
+      },
+      "es_error": false,
+      "duracion_ms": 1,
+      "resumen_resultado": "1 producto(s) encontrado(s) en catálogo"
+    }
+  ],
+  "decision": "responder",
+  "errores": [],
+  "respuesta": "Sí, contamos con Jean Slim Negro en talla 32 (SKU JN-NEG-32): 8 unidades disponibles a Bs 220.0.",
+  "esperando_dato": false,
+  "campos_faltantes": [],
+  "uso_llm": {
+    "modelo": "simulado:gemini-4-hydrogen",
+    "llamadas": 2,
+    "tokens_entrada": 730,
+    "tokens_salida": 70
+  },
+  "version": {
+    "proyecto_base": "d6bd349",
+    "agente": "1.0.0"
+  },
+  "modo_ejecucion": "simulado_cliente_guion"
+}

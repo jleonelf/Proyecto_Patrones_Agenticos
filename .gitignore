@@ -229,3 +229,8 @@ database/*.db
 
 # Frontend (Node)
 node_modules/
+
+# Variables de entorno y trazas del agente IA
+backend/.env
+backend/logs/*.jsonl
+!docs/evidencias/*.json

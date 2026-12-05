@@ -49,18 +49,27 @@ export default function Navbar({
           >
             [Inventario & Métricas]
           </button>
+          <button 
+            type="button"
+            className={`nav-item ${activeTab === 'agente' ? 'active' : ''}`}
+            onClick={() => onSelectTab && onSelectTab('agente')}
+          >
+            [Agente IA]
+          </button>
         </div>
 
         <div className="user-profile">
-          <button 
-            type="button"
-            className="pipeline-toggle-nav-btn" 
-            onClick={() => onToggleDrawer && onToggleDrawer()}
-            title="Ver cómo se procesa el texto (Pipeline NLP)"
-          >
-            <span className="nav-toggle-icon">⚡</span>
-            <span>Pipeline NLP</span>
-          </button>
+          {activeTab === 'coleccion' && (
+            <button 
+              type="button"
+              className="pipeline-toggle-nav-btn" 
+              onClick={() => onToggleDrawer && onToggleDrawer()}
+              title="Ver cómo se procesa el texto (Pipeline NLP)"
+            >
+              <span className="nav-toggle-icon">⚡</span>
+              <span>Pipeline NLP</span>
+            </button>
+          )}
           <div className="avatar-ring">
             <img 
               src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80" 

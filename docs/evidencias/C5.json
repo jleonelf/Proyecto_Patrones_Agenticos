@@ -1,0 +1,43 @@
+{
+  "id_ejecucion": "ag-20261205-184431-d5f4",
+  "timestamp": "2026-12-05T18:44:31-04:00",
+  "sesion_id": "evidencia-c5",
+  "rol": "cliente",
+  "entrada": "¿Tienen camisas blancas?",
+  "clasificacion_ml": null,
+  "ruta": {
+    "nombre": "error_prediccion",
+    "motivo": "Fallo fail-closed en el servicio de clasificación del primer parcial"
+  },
+  "especialista": null,
+  "herramientas": [
+    {
+      "paso": 0,
+      "nombre": "clasificar_intencion",
+      "argumentos": {
+        "texto": "¿Tienen camisas blancas?"
+      },
+      "es_error": true,
+      "duracion_ms": 0,
+      "resumen_resultado": "Error al ejecutar clasificar_intencion: RuntimeError: Servicio de predicción temporalmente indisponible (fallo simulado)."
+    }
+  ],
+  "decision": "error_servicio",
+  "errores": [
+    "Error al ejecutar clasificar_intencion: RuntimeError: Servicio de predicción temporalmente indisponible (fallo simulado)."
+  ],
+  "respuesta": "El servicio de clasificación de intenciones no está disponible en este momento. Por favor intenta nuevamente en unos minutos.",
+  "esperando_dato": false,
+  "campos_faltantes": [],
+  "uso_llm": {
+    "modelo": "gemini-4-hydrogen",
+    "llamadas": 0,
+    "tokens_entrada": 0,
+    "tokens_salida": 0
+  },
+  "version": {
+    "proyecto_base": "d6bd349",
+    "agente": "1.0.0"
+  },
+  "modo_ejecucion": "determinista_fail_closed"
+}

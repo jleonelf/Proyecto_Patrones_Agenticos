@@ -1,0 +1,97 @@
+{
+  "id_ejecucion": "ag-20261205-184431-b513",
+  "timestamp": "2026-12-05T18:44:31-04:00",
+  "sesion_id": "evidencia-c2",
+  "rol": "admin",
+  "entrada": "¿Qué productos tienen stock bajo, cuál es el valor del inventario y qué prendas no tienen rotación?",
+  "clasificacion_ml": {
+    "intencion": "no_entendido",
+    "intencion_detectada": "stock_bajo",
+    "probabilidad": 0.7804,
+    "umbral": 0.825,
+    "confianza_suficiente": false,
+    "top3": [
+      {
+        "intencion": "stock_bajo",
+        "probabilidad": 0.7804
+      },
+      {
+        "intencion": "devoluciones",
+        "probabilidad": 0.0562
+      },
+      {
+        "intencion": "consultar_precio",
+        "probabilidad": 0.0307
+      }
+    ],
+    "entidades": {
+      "talla": null,
+      "color": null,
+      "producto": null,
+      "categoria": null,
+      "fecha": null
+    }
+  },
+  "ruta": {
+    "nombre": "especialista_admin",
+    "motivo": "Consulta administrativa compuesta aceptada por el Router (intención base 'stock_bajo', prob=78.0%, masa admin top-3=78.0%)"
+  },
+  "especialista": "especialista_admin",
+  "herramientas": [
+    {
+      "paso": 0,
+      "nombre": "clasificar_intencion",
+      "argumentos": {
+        "texto": "¿Qué productos tienen stock bajo, cuál es el valor del inventario y qué prendas no tienen rotación?"
+      },
+      "es_error": false,
+      "duracion_ms": 6,
+      "resumen_resultado": "no_entendido (78.0%, OOD=rechazada)"
+    },
+    {
+      "paso": 1,
+      "nombre": "obtener_reporte_admin",
+      "argumentos": {
+        "tipo_reporte": "stock_bajo",
+        "umbral_stock": 5
+      },
+      "es_error": false,
+      "duracion_ms": 6,
+      "resumen_resultado": "Reporte 'stock_bajo' generado con datos reales"
+    },
+    {
+      "paso": 2,
+      "nombre": "consultar_valor_inventario",
+      "argumentos": {},
+      "es_error": false,
+      "duracion_ms": 6,
+      "resumen_resultado": "80 unidades en stock · Valor total Bs 14385.0"
+    },
+    {
+      "paso": 3,
+      "nombre": "consultar_productos_sin_rotacion",
+      "argumentos": {
+        "limite": 10
+      },
+      "es_error": false,
+      "duracion_ms": 1,
+      "resumen_resultado": "3 prenda(s) sin rotación · Capital Bs 4525.0"
+    }
+  ],
+  "decision": "responder",
+  "errores": [],
+  "respuesta": "Resumen ejecutivo del inventario: (1) Stock bajo (<=5): Chaqueta de Cuero Clásica (CH-CUE-L, 1 u.), Jean Slim Negro t.34 (JN-NEG-34, 2 u.), Vestido Midi Seda (VS-ROJ-S, 3 u.) y Vestido Cóctel Negro (VS-NEG-M, 5 u.). (2) Valor total del inventario: Bs 14.385,00 (80 unidades en 12 SKUs). (3) Prendas sin rotación (0 ventas): CH-DEN-M, VS-NEG-M y FD-BEI-S (capital inmovilizado: Bs 4.525,00).",
+  "esperando_dato": false,
+  "campos_faltantes": [],
+  "uso_llm": {
+    "modelo": "simulado:gemini-4-hydrogen",
+    "llamadas": 2,
+    "tokens_entrada": 1150,
+    "tokens_salida": 173
+  },
+  "version": {
+    "proyecto_base": "d6bd349",
+    "agente": "1.0.0"
+  },
+  "modo_ejecucion": "simulado_cliente_guion"
+}

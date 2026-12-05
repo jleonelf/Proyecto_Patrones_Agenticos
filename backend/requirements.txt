@@ -23,3 +23,6 @@ nbformat==5.11.1
 # Instalación recomendada: python -m spacy download es_core_news_sm
 # Instalación directa por pip:
 https://github.com/explosion/spacy-models/releases/download/es_core_news_sm-3.8.0/es_core_news_sm-3.8.0-py3-none-any.whl
+google-genai>=3.5.0
+python-dotenv>=1.0.1
+httpx>=0.27.0
