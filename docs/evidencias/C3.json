@@ -1,10 +1,10 @@
 {
-  "id_ejecucion": "ag-20261205-191241-6086",
-  "id_ejecucion_turno_2": "ag-20261205-191241-5292",
-  "modo_ejecucion": "simulado_cliente_guion",
+  "id_ejecucion": "ag-20261205-193035-660d",
+  "id_ejecucion_turno_2": "ag-20261205-193038-bb63",
+  "modo_ejecucion": "gemini_real",
   "turno_1": {
-    "id_ejecucion": "ag-20261205-191241-6086",
-    "timestamp": "2026-12-05T19:12:41-04:00",
+    "id_ejecucion": "ag-20261205-193035-660d",
+    "timestamp": "2026-12-05T19:30:38-04:00",
     "sesion_id": "evidencia-c3",
     "rol": "cliente",
     "entrada": "¿Tienen disponible en talla M?",
@@ -49,7 +49,7 @@
           "texto": "¿Tienen disponible en talla M?"
         },
         "es_error": false,
-        "duracion_ms": 5,
+        "duracion_ms": 10,
         "resumen_resultado": "consultar_tallas (93.0%, OOD=aceptada)"
       },
       {
@@ -59,7 +59,7 @@
           "campos_faltantes": [
             "producto"
           ],
-          "pregunta": "¿Qué tipo de prenda buscas en talla M (por ejemplo polera, camisa, chaqueta o vestido)?"
+          "pregunta": "¿Qué prenda o producto estás buscando en talla M?"
         },
         "es_error": false,
         "duracion_ms": 0,
@@ -68,16 +68,16 @@
     ],
     "decision": "pedir_informacion",
     "errores": [],
-    "respuesta": "¿Qué tipo de prenda buscas en talla M (por ejemplo polera, camisa, chaqueta o vestido)?",
+    "respuesta": "¿Qué prenda o producto estás buscando en talla M?",
     "esperando_dato": true,
     "campos_faltantes": [
       "producto"
     ],
     "uso_llm": {
-      "modelo": "simulado:gemini-3.5-flash-lite",
+      "modelo": "gemini-3.5-flash-lite",
       "llamadas": 1,
-      "tokens_entrada": 280,
-      "tokens_salida": 36
+      "tokens_entrada": 574,
+      "tokens_salida": 38
     },
     "version": {
       "proyecto_base": "d6bd349",
@@ -85,8 +85,8 @@
     }
   },
   "turno_2": {
-    "id_ejecucion": "ag-20261205-191241-5292",
-    "timestamp": "2026-12-05T19:12:41-04:00",
+    "id_ejecucion": "ag-20261205-193038-bb63",
+    "timestamp": "2026-12-05T19:30:43-04:00",
     "sesion_id": "evidencia-c3",
     "rol": "cliente",
     "entrada": "polera blanca",
@@ -138,8 +138,9 @@
         "paso": 1,
         "nombre": "buscar_productos",
         "argumentos": {
-          "producto": "polera",
           "color": "blanco",
+          "producto": "polera",
+          "solo_con_stock": true,
           "talla": "M"
         },
         "es_error": false,
@@ -149,14 +150,14 @@
     ],
     "decision": "responder",
     "errores": [],
-    "respuesta": "Tenemos Polera Básica Algodón en talla M y color blanco (SKU PL-BLA-M): 14 unidades disponibles a Bs 85.0.",
+    "respuesta": "Sí, tenemos disponible la Polera Básica Algodón blanca en talla M (SKU: PL-BLA-M) con stock de 14 unidades a un precio de 85.0 Bs.",
     "esperando_dato": false,
     "campos_faltantes": [],
     "uso_llm": {
-      "modelo": "simulado:gemini-3.5-flash-lite",
+      "modelo": "gemini-3.5-flash-lite",
       "llamadas": 2,
-      "tokens_entrada": 770,
-      "tokens_salida": 68
+      "tokens_entrada": 1342,
+      "tokens_salida": 84
     },
     "version": {
       "proyecto_base": "d6bd349",

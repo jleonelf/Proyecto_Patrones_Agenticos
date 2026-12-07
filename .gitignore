@@ -234,3 +234,7 @@ node_modules/
 backend/.env
 backend/logs/*.jsonl
 !docs/evidencias/*.json
+
+# Documentos locales excluidos de GitHub
+docs/GUIA_EJECUCION_Y_ESTUDIO_DEFENSA.md
+docs/INFORME_TECNICO_AGENTE.md

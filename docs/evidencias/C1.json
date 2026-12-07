@@ -1,6 +1,6 @@
 {
-  "id_ejecucion": "ag-20261205-191240-b164",
-  "timestamp": "2026-12-05T19:12:41-04:00",
+  "id_ejecucion": "ag-20261205-193023-3d1f",
+  "timestamp": "2026-12-05T19:30:30-04:00",
   "sesion_id": "evidencia-c1",
   "rol": "cliente",
   "entrada": "¿Tienen jeans negros en talla 32 y cuánto cuestan?",
@@ -45,15 +45,16 @@
         "texto": "¿Tienen jeans negros en talla 32 y cuánto cuestan?"
       },
       "es_error": false,
-      "duracion_ms": 1223,
+      "duracion_ms": 995,
       "resumen_resultado": "no_entendido (42.9%, OOD=rechazada)"
     },
     {
       "paso": 1,
       "nombre": "buscar_productos",
       "argumentos": {
-        "producto": "jeans",
+        "categoria": "jeans",
         "color": "negro",
+        "solo_con_stock": true,
         "talla": "32"
       },
       "es_error": false,
@@ -63,18 +64,18 @@
   ],
   "decision": "responder",
   "errores": [],
-  "respuesta": "Sí, contamos con Jean Slim Negro en talla 32 (SKU JN-NEG-32): 8 unidades disponibles a Bs 220.0.",
+  "respuesta": "Tenemos disponible el **Jean Slim Negro** en talla 32. \n- **SKU:** JN-NEG-32\n- **Precio:** 220.0 Bs\n- **Stock:** 8 unidades disponibles.",
   "esperando_dato": false,
   "campos_faltantes": [],
   "uso_llm": {
-    "modelo": "simulado:gemini-3.5-flash-lite",
+    "modelo": "gemini-3.5-flash-lite",
     "llamadas": 2,
-    "tokens_entrada": 730,
-    "tokens_salida": 70
+    "tokens_entrada": 1286,
+    "tokens_salida": 89
   },
   "version": {
     "proyecto_base": "d6bd349",
     "agente": "1.0.0"
   },
-  "modo_ejecucion": "simulado_cliente_guion"
+  "modo_ejecucion": "gemini_real"
 }

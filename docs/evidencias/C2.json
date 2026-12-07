@@ -1,6 +1,6 @@
 {
-  "id_ejecucion": "ag-20261205-191241-d9a4",
-  "timestamp": "2026-12-05T19:12:41-04:00",
+  "id_ejecucion": "ag-20261205-193030-02df",
+  "timestamp": "2026-12-05T19:30:35-04:00",
   "sesion_id": "evidencia-c2",
   "rol": "admin",
   "entrada": "¿Qué productos tienen stock bajo, cuál es el valor del inventario y qué prendas no tienen rotación?",
@@ -56,7 +56,7 @@
         "umbral_stock": 5
       },
       "es_error": false,
-      "duracion_ms": 6,
+      "duracion_ms": 7,
       "resumen_resultado": "Reporte 'stock_bajo' generado con datos reales"
     },
     {
@@ -64,7 +64,7 @@
       "nombre": "consultar_valor_inventario",
       "argumentos": {},
       "es_error": false,
-      "duracion_ms": 6,
+      "duracion_ms": 12,
       "resumen_resultado": "80 unidades en stock · Valor total Bs 14385.0"
     },
     {
@@ -74,24 +74,24 @@
         "limite": 10
       },
       "es_error": false,
-      "duracion_ms": 1,
+      "duracion_ms": 2,
       "resumen_resultado": "3 prenda(s) sin rotación · Capital Bs 4525.0"
     }
   ],
   "decision": "responder",
   "errores": [],
-  "respuesta": "Resumen ejecutivo del inventario: (1) Stock bajo (<=5): Chaqueta de Cuero Clásica (CH-CUE-L, 1 u.), Jean Slim Negro t.34 (JN-NEG-34, 2 u.), Vestido Midi Seda (VS-ROJ-S, 3 u.) y Vestido Cóctel Negro (VS-NEG-M, 5 u.). (2) Valor total del inventario: Bs 14.385,00 (80 unidades en 12 SKUs). (3) Prendas sin rotación (0 ventas): CH-DEN-M, VS-NEG-M y FD-BEI-S (capital inmovilizado: Bs 4.525,00).",
+  "respuesta": "**1. Productos con stock bajo (umbral ≤ 5):**\n- Chaqueta de Cuero Clásica (L, negro): 1 unidad\n- Jean Slim Negro (34, negro): 2 unidades\n- Vestido Midi Seda (S, rojo): 3 unidades\n- Vestido Cóctel Negro (M, negro): 5 unidades\n\n**2. Valor del inventario:**\n- **Valor total:** Bs 14,385.00\n- **Total unidades:** 80 (en 12 productos y 6 categorías)\n\n**3. Prendas sin rotación (sin ventas):**\n- Chaqueta Denim Clásica (M, azul): 6 unidades en stock (Bs 1,740.00 inmovilizados)\n- Vestido Cóctel Negro (M, negro): 5 unidades en stock (Bs 1,700.00 inmovilizados)\n- Falda Plisada Beige (S, beige): 7 unidades en stock (Bs 1,085.00 inmovilizados)\n- *Total capital inmovilizado:* Bs 4,525.00",
   "esperando_dato": false,
   "campos_faltantes": [],
   "uso_llm": {
-    "modelo": "simulado:gemini-3.5-flash-lite",
+    "modelo": "gemini-3.5-flash-lite",
     "llamadas": 2,
-    "tokens_entrada": 1150,
-    "tokens_salida": 173
+    "tokens_entrada": 1567,
+    "tokens_salida": 327
   },
   "version": {
     "proyecto_base": "d6bd349",
     "agente": "1.0.0"
   },
-  "modo_ejecucion": "simulado_cliente_guion"
+  "modo_ejecucion": "gemini_real"
 }
